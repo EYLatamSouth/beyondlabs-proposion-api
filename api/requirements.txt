@@ -1,0 +1,10 @@
+fastapi==0.95.2
+uvicorn==0.22.0
+python-dotenv==1.0.0
+requests==2.31.0
+pydantic==1.10.8
+
+crewai==1.2.3       # Exemplo de versão. Ajuste conforme a real
+openai==0.27.0
+azure-search-documents==11.4.0
+azure-core==1.26.4

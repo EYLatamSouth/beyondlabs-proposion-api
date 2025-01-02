@@ -1,0 +1,21 @@
+FROM python:3.9-slim
+
+WORKDIR /app
+
+# Instala requerimentos da api
+COPY ./api/requirements.txt /app/api/requirements.txt
+RUN pip install --no-cache-dir -r /app/api/requirements.txt
+
+# Instala requerimentos do crewai
+COPY ./crewai_orchestration/requirements.txt /app/crewai_orchestration/requirements.txt
+RUN pip install --no-cache-dir -r /app/crewai_orchestration/requirements.txt
+
+# (Opcional) se tiver algo no azure_search_utils
+# RUN pip install --no-cache-dir azure-search-documents openai ...
+
+COPY . /app
+
+ENV PYTHONUNBUFFERED=1
+EXPOSE 8000
+
+CMD ["python", "-m", "api.main"]

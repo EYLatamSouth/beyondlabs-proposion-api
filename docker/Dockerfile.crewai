@@ -1,0 +1,11 @@
+FROM python:3.9-slim
+
+WORKDIR /crew
+
+COPY ./crewai_orchestration/requirements.txt /crew/requirements.txt
+RUN pip install --no-cache-dir -r /crew/requirements.txt
+
+COPY ./crewai_orchestration /crew/crewai_orchestration
+# Copie também a pasta azure_search_utils se for necessária
+
+CMD ["python", "-c", "print('CrewAI Orchestration container')"]
